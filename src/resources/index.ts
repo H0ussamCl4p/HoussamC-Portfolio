@@ -6,7 +6,8 @@ export {
   about,
   projects,
   awards,
-  designs,
+  newsletter,
+  writing,
 } from "./content";
 
 export {

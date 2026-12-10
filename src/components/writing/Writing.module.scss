@@ -1,0 +1,235 @@
+/* Post list and newsletter signup. Same paper/ink/rule language as the home page. */
+
+$mono: var(--font-mono), ui-monospace, "SFMono-Regular", monospace;
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Post list ---------- */
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.card {
+  position: relative;
+  display: grid;
+  gap: 16px;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+
+  &:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+}
+
+@media (min-width: 720px) {
+  .card {
+    grid-template-columns: 280px 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  /* No cover: text takes the full row. */
+  .card:not(:has(.cover)) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cover {
+  aspect-ratio: 1.91 / 1;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--surface);
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+}
+
+.card:hover .cover img {
+  transform: scale(1.02);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover img {
+    transition: none;
+  }
+
+  .card:hover .cover img {
+    transform: none;
+  }
+}
+
+.text {
+  display: grid;
+  gap: 8px;
+}
+
+.meta {
+  margin: 0;
+  font-family: $mono;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+/* Outlined post number, newest is 00. */
+.index {
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  font-size: 2.75rem;
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--line-strong);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.6rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+/* The title link covers the whole card. */
+.link {
+  color: inherit;
+  text-decoration: none;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    &::after {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+  }
+}
+
+.card:hover .title {
+  color: var(--accent-text);
+}
+
+.description {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+/* ---------- Subscribe form ---------- */
+
+.subscribe {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  max-width: 34rem;
+  margin: 0;
+  padding: 20px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: var(--surface);
+  text-align: left;
+}
+
+.subscribeCompact {
+  max-width: 26rem;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.subscribeLabel {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-2);
+
+  strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+}
+
+.subscribeCompact .subscribeLabel {
+  font-family: $mono;
+  font-size: 12px;
+}
+
+.subscribeRow {
+  display: flex;
+  gap: 8px;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+
+  &::placeholder {
+    color: var(--ink-3);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+}
+
+.button {
+  min-height: 44px;
+  padding: 0 18px;
+  font-family: $mono;
+  font-size: 13px;
+  color: var(--bg);
+  background: var(--ink);
+  border: 0;
+  clip-path: polygon(0 4px, 4px 4px, 4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px));
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    color: #fff;
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}

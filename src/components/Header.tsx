@@ -4,8 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-import { routes, display, person, designs } from "@/resources";
-import { useActiveSection } from "@/hooks/useActiveSection";
+import { about, awards, display, person, projects, routes, writing } from "@/resources";
+import { Crab } from "./crabs/Crab";
 import { ThemeToggle } from "./ThemeToggle";
 import styles from "./Header.module.scss";
 
@@ -34,56 +34,35 @@ const TimeDisplay: React.FC<TimeDisplayProps> = ({ timeZone, locale = "en-GB" })
   return <>{currentTime}</>;
 };
 
-// One-page sections linked from the header. Order matches the page.
-const sections: Array<{ id: string; label: string }> = [
-  { id: "about", label: "About" },
-  { id: "experience", label: "Experience" },
-  { id: "projects", label: "Projects" },
-  { id: "awards", label: "Awards" },
-  { id: "contact", label: "Contact" },
-];
-
-const sectionIds = ["hero", ...sections.map((section) => section.id)];
+// One link per page, in reading order. Switched-off routes are left out.
+const pages = [about, projects, awards, writing].filter(
+  (page) => routes[page.path as keyof typeof routes],
+);
 
 export const Header = () => {
   const pathname = usePathname() ?? "";
-  const activeSectionId = useActiveSection(sectionIds, { defaultSectionId: "hero" });
-  const isHome = pathname === "/";
 
   return (
     <header className={styles.header}>
       <div className={styles.inner}>
-        <Link href="/#hero" className={styles.brand} aria-label={`${person.name}, home`}>
+        <Link href="/" className={styles.brand} aria-label={`${person.name}, home`}>
+          <Crab width={26} className={styles.logoCrab} />
           houssam<span className={styles.dot}>.</span>
         </Link>
 
-        <nav aria-label="Sections" className={styles.nav}>
+        <nav aria-label="Main" className={styles.nav}>
           <ul className={styles.navList}>
-            {sections.map((section) => {
-              const active = isHome && activeSectionId === section.id;
-              return (
-                <li key={section.id}>
-                  <Link
-                    href={`/#${section.id}`}
-                    className={styles.navLink}
-                    aria-current={active ? "location" : undefined}
-                  >
-                    {section.label}
-                  </Link>
-                </li>
-              );
-            })}
-            {routes["/designs"] && (
-              <li>
+            {pages.map((page) => (
+              <li key={page.path}>
                 <Link
-                  href="/designs"
+                  href={page.path}
                   className={styles.navLink}
-                  aria-current={pathname.startsWith("/designs") ? "page" : undefined}
+                  aria-current={pathname.startsWith(page.path) ? "page" : undefined}
                 >
-                  {designs.label}
+                  {page.label}
                 </Link>
               </li>
-            )}
+            ))}
           </ul>
         </nav>
 

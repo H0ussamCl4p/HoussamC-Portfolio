@@ -1,7 +1,16 @@
 .footer {
   width: 100%;
   border-top: 1px solid var(--line);
-  margin-top: 32px;
+  /* Room above the rule for the crabs walking on it. */
+  margin-top: 72px;
+}
+
+.newsletter {
+  display: flex;
+  justify-content: center;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 24px 16px 8px;
 }
 
 .inner {
@@ -51,5 +60,12 @@
     justify-content: space-between;
     padding: 16px 72px 16px 24px;
     text-align: left;
+  }
+}
+
+@media (min-width: 720px) {
+  .newsletter {
+    justify-content: flex-start;
+    padding: 24px 72px 8px 24px;
   }
 }

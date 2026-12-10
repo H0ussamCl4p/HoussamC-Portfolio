@@ -1,41 +1,68 @@
-/* ========== Banner theme ==========
- * Matches the LinkedIn banner: warm off-white paper with a faint square grid,
- * near-black ink, one red accent used sparingly. Dark mode keeps the grid and red.
+/* ========== Theme ==========
+ * A field notebook for a crab on a side quest: cool paper with a dot grid,
+ * deep slate ink, and crab orange as the one accent. Dark green bands, after
+ * The Infrastructure Node, invert the palette for emphasis. Dark mode swaps
+ * paper and slate and deepens the green.
  */
 
 :root,
 html[data-theme="light"] {
-  --bg: #f3f0ea;
-  --surface: #f8f6f1;
-  --ink: #1f1d1a;
-  --ink-2: #6b6760;
-  --ink-3: #8a857c;
-  --line: rgba(31, 29, 26, 0.14);
-  --line-strong: rgba(31, 29, 26, 0.28);
-  --grid: rgba(31, 29, 26, 0.035);
-  --accent: #e0262b;
+  --bg: #ebeae6;
+  --surface: #f5f4f0;
+  --ink: #26243a;
+  --ink-2: #5d5b6e;
+  --ink-3: #85839a;
+  --line: rgba(38, 36, 58, 0.14);
+  --line-strong: rgba(38, 36, 58, 0.32);
+  --grid: rgba(38, 36, 58, 0.16);
+  --accent: #e4572e;
   /* Accent for small text on the page background (4.5:1 or better) */
-  --accent-text: #c21f24;
-  --accent-soft: rgba(224, 38, 43, 0.08);
+  --accent-text: #b8401c;
+  --accent-soft: rgba(228, 87, 46, 0.1);
+
+  /* Dark green bands */
+  --band: #143a2f;
+  --band-ink: #f1efe9;
+  --band-ink-2: #a8c9b9;
+  --band-line: rgba(241, 239, 233, 0.14);
+
+  --crab: #e4572e;
+  --crab-shade: #a8391a;
+  --crab-ink: #26243a;
+  --crab-paper: #f4ead3;
+  --crab-gold: #e8b13a;
+  --crab-hat: #c9955a;
 }
 
 html[data-theme="dark"] {
-  --bg: #131211;
-  --surface: #1a1917;
-  --ink: #ece8e1;
-  --ink-2: #a29d94;
-  --ink-3: #7d786f;
-  --line: rgba(236, 232, 225, 0.13);
-  --line-strong: rgba(236, 232, 225, 0.26);
-  --grid: rgba(236, 232, 225, 0.035);
-  --accent: #e0262b;
-  --accent-text: #f0464c;
-  --accent-soft: rgba(224, 38, 43, 0.12);
+  --bg: #1c1b29;
+  --surface: #232235;
+  --ink: #ecebe5;
+  --ink-2: #aeabc0;
+  --ink-3: #807d96;
+  --line: rgba(236, 235, 229, 0.12);
+  --line-strong: rgba(236, 235, 229, 0.28);
+  --grid: rgba(236, 235, 229, 0.12);
+  --accent: #f0663c;
+  --accent-text: #ff8a63;
+  --accent-soft: rgba(240, 102, 60, 0.14);
+
+  --band: #0e2a22;
+  --band-ink: #ecebe5;
+  --band-ink-2: #a8c9b9;
+  --band-line: rgba(236, 235, 229, 0.12);
+
+  --crab: #f0663c;
+  --crab-shade: #b8401c;
+  --crab-ink: #121120;
+  --crab-paper: #f4ead3;
+  --crab-gold: #e8b13a;
+  --crab-hat: #c9955a;
 }
 
 /* Map the palette and fonts onto Once UI tokens, so its components follow along. */
 html[data-theme] {
-  --font-heading: var(--font-sans);
+  --font-heading: var(--font-display);
   --font-body: var(--font-sans);
   --font-label: var(--font-mono);
   --font-code: var(--font-mono);
@@ -53,18 +80,6 @@ html[data-theme] {
   --neutral-alpha-medium: var(--line);
   --neutral-border-medium: var(--line-strong);
 
-  /* Older names still used by the designs page */
-  --portfolio-accent: var(--accent);
-  --portfolio-accent-text: var(--accent-text);
-  --portfolio-border: var(--line);
-  --portfolio-border-strong: var(--line-strong);
-  --portfolio-card-bg: var(--surface);
-  --portfolio-card-bg-strong: var(--bg);
-  --portfolio-text-muted: var(--ink-2);
-  --portfolio-text-strong: var(--ink);
-  --portfolio-pill-bg: transparent;
-  --portfolio-pill-border: var(--line-strong);
-  --portfolio-pill-text: var(--ink);
 }
 
 /* ========== Global Mobile-First Styles ========== */
@@ -84,12 +99,10 @@ body {
   -moz-osx-font-smoothing: grayscale;
   color: var(--ink);
   background-color: var(--bg);
-  /* Faint square grid, as on the banner */
-  background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 32px 32px;
-  background-position: -1px -1px;
+  /* Dot grid, like a notebook page */
+  background-image: radial-gradient(var(--grid) 1px, transparent 1.2px);
+  background-size: 24px 24px;
+  background-position: 12px 12px;
 }
 
 ::selection {

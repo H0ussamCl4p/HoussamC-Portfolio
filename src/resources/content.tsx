@@ -1,4 +1,13 @@
-import type { About, Awards, Designs, Home, Person, Projects, Social } from "@/types";
+import type {
+  About,
+  Awards,
+  Home,
+  Newsletter,
+  Person,
+  Projects,
+  Social,
+  Writing,
+} from "@/types";
 
 const person: Person = {
   firstName: "Houssam",
@@ -29,7 +38,19 @@ const social: Social = [
     icon: "linkedin",
     link: "https://www.linkedin.com/in/houssam-choubik-5b4ba3316/",
   },
+  {
+    name: "Substack",
+    icon: "book",
+    link: "https://h0ussamcl4p.substack.com",
+  },
 ];
+
+const newsletter: Newsletter = {
+  name: "The Infrastructure Node",
+  // Also hard-coded in the CSP in src/middleware.ts (form-action).
+  url: "https://h0ussamcl4p.substack.com",
+  pitch: "A field manual for building resilient cloud and AI systems. Free, in your inbox.",
+};
 
 const home: Home = {
   path: "/",
@@ -44,6 +65,16 @@ const home: Home = {
   subtitle: "Cybersecurity & Cloud Computing Engineering Student · ENSAM Casablanca",
   credentials: ["Falling Walls Lab Global Finalist 2026", "Fortinet NSE 4", "GDG on Campus Lead"],
   openTo: <>Summer 2027 internships (industry or research) and part-time remote roles.</>,
+  quest: {
+    title: "Find a summer 2027 internship",
+    reward: "A cloud & security engineer who ships, in industry or research",
+    done: [
+      "Falling Walls Lab: Global Finalist, Berlin",
+      "OlympICTs CTF: 1st worldwide in the qualifier",
+      "AGIOS v2: 1st prize with Smart Energy Guardian",
+      "Fortinet NSE 4 certified",
+    ],
+  },
   featuredPosts: {
     display: true,
     title: "Highlights",
@@ -54,34 +85,52 @@ const home: Home = {
         image: "/images/featured/FWL-Berlin-2026.jpg",
         link: "https://www.linkedin.com/posts/houssam-choubik_fallingwalls-fallingwallslab-sciencesummit26-ugcPost-7526710991519154176-brSD",
         description: "Represented Morocco among 100 finalists, 6 November 2026.",
+        tier: "legendary",
+        year: "2026",
+        kind: "pitch",
       },
       {
         name: "OlympICTs CTF 2026",
         link: "",
         description: "1st worldwide in the qualifier.",
+        tier: "legendary",
+        year: "2026",
+        kind: "ctf",
       },
       {
         name: "HackerRank Orchestrate Hackathon 2026",
         link: "",
         description: "1st in Morocco, 106th of 1,983 worldwide.",
+        tier: "epic",
+        year: "2026",
+        kind: "hackathon",
       },
       {
         name: "Capgemini Engineering Techathon 2025",
         image: "/images/featured/Techathon.jpg",
         link: "https://www.linkedin.com/posts/houssam-choubik_industry-smartfactory-energyefficiency-activity-7422402895360212994-B6vv",
         description: "Finalist with Smart Energy Guardian.",
+        tier: "epic",
+        year: "2025",
+        kind: "hackathon",
       },
       {
         name: "MCPC 2025",
         image: "/images/featured/MCPC.jpg",
         link: "https://www.linkedin.com/posts/houssam-choubik_mcpc-ensamcasablanca-competitiveprogramming-activity-7415365095494492160-OFEu",
         description: "Moroccan Collegiate Programming Contest, UM6P Rabat.",
+        tier: "rare",
+        year: "2025",
+        kind: "contest",
       },
       {
         name: "Forum ENSAM Casablanca Entreprises 2025",
         image: "/images/featured/FEE-2025.jpg",
         link: "https://www.linkedin.com/posts/houssam-choubik_ensamcasablanca-forumensamcasa-organizingcommittee-activity-7395544213725093888-3NEx",
         description: "Organizing committee.",
+        tier: "common",
+        year: "2025",
+        kind: "event",
       },
     ],
   },
@@ -98,7 +147,8 @@ const about: About = {
   path: "/about",
   label: "About",
   title: `About – ${person.name}`,
-  description: `Meet ${person.name}, ${person.role} at ENSAM Casablanca`,
+  description:
+    "Who I am and what I do: cloud security and DevSecOps work, skills, education and leadership.",
   tableOfContent: {
     display: true,
     subItems: false,
@@ -183,6 +233,7 @@ const about: About = {
       { role: "Sailing Instructor", name: "Yacht Club of Mohammedia", timeframe: "2018 – 2025" },
     ],
   },
+  certifications: ["Fortinet NSE 4", "Security Blue Team OSINT", "TryHackMe Pre Security"],
   technical: {
     display: true,
     title: "Skills",
@@ -236,8 +287,10 @@ const about: About = {
 };
 
 const projects: Projects = {
-  display: true,
-  title: "Projects",
+  path: "/projects",
+  label: "Projects",
+  title: `Projects – ${person.name}`,
+  description: "Things I built: an AI platform for industrial energy, AI agents, a Rust shell and a Linux distro.",
   items: [
     {
       title: "Smart Energy Guardian",
@@ -286,8 +339,10 @@ const projects: Projects = {
 };
 
 const awards: Awards = {
-  display: true,
-  title: "Awards & Leadership",
+  path: "/competitions",
+  label: "Competitions",
+  title: `Competitions & Awards – ${person.name}`,
+  description: "CTFs, hackathons and pitch competitions, from Casablanca to the Falling Walls finale in Berlin.",
   items: [
     { title: "Falling Walls Lab 2026", detail: "1st in Morocco, Global Finalist in Berlin (Nov 2026)" },
     { title: "OlympICTs CTF 2026", detail: "1st worldwide in the qualifier" },
@@ -301,15 +356,13 @@ const awards: Awards = {
       Hackathon · finalist at JNITI 2026 and Ramadan AI
     </>
   ),
-  certifications: ["Fortinet NSE 4", "Security Blue Team OSINT", "TryHackMe Pre Security"],
 };
 
-const designs: Designs = {
-  path: "/designs",
-  label: "Designs",
-  title: `Designs – ${person.name}`,
-  description: `Posters, stickers and event visuals designed by ${person.name} for student clubs and events.`,
-  images: [],
+const writing: Writing = {
+  path: "/writing",
+  label: "Writing",
+  title: `Writing – ${person.name}`,
+  description: `Articles by ${person.name} on cloud security, DevSecOps and AI systems, from ${newsletter.name}.`,
 };
 
-export { person, social, home, about, projects, awards, designs };
+export { person, social, newsletter, home, about, projects, awards, writing };

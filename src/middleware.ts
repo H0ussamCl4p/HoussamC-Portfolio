@@ -20,8 +20,8 @@ export function middleware(request: NextRequest) {
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${isDev ? " 'unsafe-eval'" : ""}`,
     // Once UI sets inline style attributes, which can't carry a nonce.
     "style-src 'self' 'unsafe-inline'",
-    // Design thumbnails: drive.google.com redirects to lh3.googleusercontent.com.
-    "img-src 'self' data: blob: https://drive.google.com https://lh3.googleusercontent.com",
+    // Post covers on /writing come from Substack's image CDN.
+    "img-src 'self' data: blob: https://substackcdn.com",
     "font-src 'self'",
     `connect-src 'self'${isDev ? " ws: wss:" : ""}`,
     "media-src 'self'",
@@ -30,7 +30,8 @@ export function middleware(request: NextRequest) {
     "frame-src 'none'",
     "frame-ancestors 'none'",
     "base-uri 'self'",
-    "form-action 'self'",
+    // Newsletter signup posts to Substack (newsletter.url in src/resources/content.tsx).
+    "form-action 'self' https://h0ussamcl4p.substack.com",
     "object-src 'none'",
     ...(isDev ? [] : ["upgrade-insecure-requests"]),
   ].join("; ");

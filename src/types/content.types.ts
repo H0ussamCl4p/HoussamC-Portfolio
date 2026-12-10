@@ -84,6 +84,12 @@ export type FeaturedPost = {
   link?: string;
   /** Optional description */
   description?: string;
+  /** Rarity on the achievement card: how big a result it was */
+  tier?: "legendary" | "epic" | "rare" | "common";
+  /** Year shown on the card */
+  year?: string;
+  /** Short kind of achievement, e.g. "pitch", "hackathon" */
+  kind?: string;
 };
 
 /**
@@ -107,6 +113,12 @@ export interface Home extends BasePageConfig {
   credentials?: string[];
   /** "Open to opportunities" line shown in the hero and contact section */
   openTo?: React.ReactNode;
+  /** The quest card in the hero: what the big crab is after right now, and quests already done */
+  quest?: {
+    title: string;
+    reward: string;
+    done: string[];
+  };
   /** Featured LinkedIn posts section */
   featuredPosts?: {
     display: boolean;
@@ -242,6 +254,8 @@ export interface About extends BasePageConfig {
       achievements?: React.ReactNode[];
     }>;
   };
+  /** Certifications, shown as a short list */
+  certifications?: string[];
   /** Technical skills section */
   technical: {
     /** Whether to display technical skills section */
@@ -277,22 +291,6 @@ export interface About extends BasePageConfig {
 }
 
 /**
- * Designs page configuration.
- * @description Configuration for the Designs page, including metadata, navigation label, and image list.
- */
-export interface Designs extends BasePageConfig {
-  /** List of images in the designs section */
-  images: Array<{
-    /** Image source path */
-    src: string;
-    /** Image alt text */
-    alt: string;
-    /** Image orientation (horizontal/vertical) */
-    orientation: string;
-  }>;
-}
-
-/**
  * Project card shown in the Projects section.
  */
 export type Project = {
@@ -311,27 +309,39 @@ export type Project = {
   links?: {
     github?: string;
     demo?: string;
-    /** Internal anchor, e.g. "#experience-dataprotect" */
+    /** Internal link, e.g. "/about#experience-dataprotect" */
     details?: string;
   };
 };
 
-export interface Projects {
-  display: boolean;
-  title: string;
+export interface Projects extends BasePageConfig {
   items: Project[];
 }
 
 /**
  * Honors & Awards section.
  */
-export interface Awards {
-  display: boolean;
-  title: string;
+export interface Awards extends BasePageConfig {
   /** Each entry: bold title, then a short detail */
   items: Array<{ title: string; detail: React.ReactNode }>;
   /** Small line under the list */
   footnote?: React.ReactNode;
-  /** Certifications, shown as a short list */
-  certifications?: string[];
 }
+
+/**
+ * Substack newsletter. Its RSS feed fills /writing; its signup form is used
+ * by <SubscribeForm />.
+ */
+export interface Newsletter {
+  /** Publication name */
+  name: string;
+  /** Publication root, no trailing slash, e.g. "https://name.substack.com" */
+  url: `https://${string}.substack.com`;
+  /** One-line pitch shown next to the signup form */
+  pitch: string;
+}
+
+/**
+ * Writing page configuration.
+ */
+export type Writing = BasePageConfig;

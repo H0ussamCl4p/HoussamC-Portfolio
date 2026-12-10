@@ -1,12 +1,15 @@
 import { ImageResponse } from "next/og";
-import { baseURL, designs, home, person } from "@/resources";
+import { about, awards, baseURL, home, person, projects, writing } from "@/resources";
 
 export const runtime = "nodejs";
 
 // Only page titles from the content files can be rendered, so the route can't be
 // used to put arbitrary text on an image served from this domain. Anything else
 // falls back to the site title.
-const allowedTitles = new Set([home.title, designs.title]);
+// Maps each page title to the short label drawn on its image.
+const pageLabels = new Map(
+  [about, projects, awards, writing].map((page) => [page.title, page.label] as const),
+);
 
 // Banner palette (see src/resources/custom.css).
 const paper = "#F3F0EA";
@@ -20,8 +23,8 @@ const homeHeadline = ["Securing the systems where", "AI, industry and health mee
 
 export async function GET(request: Request) {
   const requested = new URL(request.url).searchParams.get("title") ?? "";
-  const title = allowedTitles.has(requested) ? requested : home.title;
-  const lines = title === home.title ? homeHeadline : [designs.label];
+  const label = pageLabels.get(requested);
+  const lines = label ? [label] : homeHeadline;
   const host = new URL(baseURL).host;
 
   return new ImageResponse(

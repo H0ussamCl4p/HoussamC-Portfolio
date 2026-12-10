@@ -1,0 +1,100 @@
+/* Crab colours come from the theme (see custom.css), so dark mode just works. */
+
+.crab {
+  display: block;
+  height: auto;
+  overflow: visible;
+  image-rendering: pixelated;
+}
+
+.body {
+  fill: var(--crab);
+}
+
+.shade {
+  fill: var(--crab-shade);
+}
+
+.ink {
+  fill: var(--crab-ink);
+}
+
+.paper {
+  fill: var(--crab-paper);
+}
+
+.gold {
+  fill: var(--crab-gold);
+}
+
+.hat {
+  fill: var(--crab-hat);
+}
+
+.metal {
+  fill: var(--ink-3);
+}
+
+/* ---------- Animation: transform and opacity only ---------- */
+
+.legsB {
+  opacity: 0;
+}
+
+.blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 4.2s steps(1) var(--delay, 0s) infinite;
+}
+
+/* Walking: legs swap every step and the shell bobs by one pixel. */
+.walk {
+  .legsA {
+    animation: legsA 0.36s steps(1) var(--delay, 0s) infinite;
+  }
+
+  .legsB {
+    animation: legsB 0.36s steps(1) var(--delay, 0s) infinite;
+  }
+
+  .bob {
+    animation: bob 0.36s steps(1) var(--delay, 0s) infinite;
+  }
+}
+
+@keyframes legsA {
+  0% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes legsB {
+  0% {
+    opacity: 0;
+  }
+  50%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(-1px);
+  }
+}
+
+@keyframes blink {
+  0%,
+  94% {
+    transform: none;
+  }
+  95%,
+  98% {
+    transform: scaleY(0);
+  }
+}

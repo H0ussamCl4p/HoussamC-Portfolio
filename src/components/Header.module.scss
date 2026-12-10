@@ -38,16 +38,21 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font-family: var(--font-sans), sans-serif;
-  font-weight: 600;
-  font-size: 18px;
-  letter-spacing: -0.02em;
+  gap: 8px;
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  font-weight: 800;
+  font-size: 19px;
+  letter-spacing: -0.03em;
   color: var(--ink);
   text-decoration: none;
 }
 
 .dot {
   color: var(--accent);
+}
+
+.logoCrab {
+  margin-top: 2px;
 }
 
 .nav {
@@ -91,6 +96,8 @@
   min-height: 44px;
   padding: 0 7px;
   font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--ink-2);
   text-decoration: none;
   border-bottom: 1px solid transparent;

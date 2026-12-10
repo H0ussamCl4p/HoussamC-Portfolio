@@ -1,0 +1,53 @@
+/* The parade sits on the footer's top rule; crabs stand on the line. */
+.parade {
+  position: relative;
+  height: 0;
+  max-width: 64rem;
+  margin: 0 auto;
+  pointer-events: none;
+  /* Clip crabs walking off the sides without clipping them above the line. */
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+.lane {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  animation: cross 28s linear var(--lane-delay, 0s) infinite;
+
+  svg {
+    margin-bottom: -1px;
+  }
+}
+
+/* The lane is as wide as the parade, so translateX(100%) is the far edge. */
+@keyframes cross {
+  from {
+    transform: translateX(-40px);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* No walking at all when motion is reduced: the crabs just stand in a row. */
+@media (prefers-reduced-motion: reduce) {
+  .lane {
+    animation: none;
+  }
+
+  .lane:nth-child(1) {
+    transform: translateX(8%);
+  }
+  .lane:nth-child(2) {
+    transform: translateX(32%);
+  }
+  .lane:nth-child(3) {
+    transform: translateX(58%);
+  }
+  .lane:nth-child(4) {
+    transform: translateX(84%);
+  }
+}

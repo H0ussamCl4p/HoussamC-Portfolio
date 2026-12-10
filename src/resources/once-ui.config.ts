@@ -15,8 +15,10 @@ const baseURL: string = "https://houssamc-portfolio.vercel.app";
 
 const routes: RoutesConfig = {
   "/": true,
-  "/about": false,
-  "/designs": true,
+  "/about": true,
+  "/projects": true,
+  "/competitions": true,
+  "/writing": true,
 };
 
 const display: DisplayConfig = {
@@ -25,8 +27,15 @@ const display: DisplayConfig = {
   themeSwitcher: true,
 };
 
-// Fonts match the LinkedIn banner: geometric sans for text, monospace for labels.
-import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
+// Chunky display face for headings, geometric sans for text, monospace for labels.
+import { Bricolage_Grotesque, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+
+const displayFont = Bricolage_Grotesque({
+  variable: "--font-display",
+  subsets: ["latin"],
+  weight: ["600", "800"],
+  display: "swap",
+});
 
 const sans = Space_Grotesk({
   variable: "--font-sans",
@@ -41,7 +50,7 @@ const mono = JetBrains_Mono({
 });
 
 const fonts: FontsConfig = {
-  heading: sans,
+  heading: displayFont,
   body: sans,
   label: mono,
   code: mono,
@@ -88,6 +97,7 @@ const schema: SchemaConfig = {
 const sameAs: SameAsConfig = {
   github: "https://github.com/H0ussamCl4p",
   linkedin: "https://www.linkedin.com/in/houssam-choubik-5b4ba3316/",
+  substack: "https://h0ussamcl4p.substack.com",
 };
 
 export {
