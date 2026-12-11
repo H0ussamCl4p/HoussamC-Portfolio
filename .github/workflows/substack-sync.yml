@@ -1,0 +1,78 @@
+# Rebuilds the site when a new Substack post is out, so /writing lists it
+# without waiting on the runtime cache (which Substack's Cloudflare can block
+# from Vercel's servers).
+#
+# Every 30 minutes it reads the newest post in the feed. If that post hasn't
+# triggered a deploy yet (tracked with an Actions cache entry per post), it
+# calls the Vercel deploy hook stored in the VERCEL_DEPLOY_HOOK secret.
+name: Substack sync
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Deploy even if the newest post was already handled
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: substack-sync
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      FEED_URL: https://h0ussamcl4p.substack.com/feed
+    steps:
+      - name: Read the newest post
+        id: feed
+        run: |
+          curl -fsS --max-time 20 \
+            -H "accept: application/rss+xml, application/xml;q=0.9, */*;q=0.8" \
+            -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36" \
+            -o feed.xml "$FEED_URL"
+          # The feed lists posts newest first; take the first item's link.
+          link=$(awk 'BEGIN { RS = "<item>" } NR == 2 { print; exit }' feed.xml \
+            | grep -oE '<link>[^<]+</link>' | head -1 | sed -E 's#</?link>##g')
+          slug=$(printf '%s' "$link" | sed -nE 's#^https://h0ussamcl4p\.substack\.com/p/([a-z0-9-]{1,200}).*#\1#p')
+          if [ -z "$slug" ]; then
+            echo "::error::Couldn't find a post link in the feed"
+            exit 1
+          fi
+          echo "Newest post: $slug"
+          echo "slug=$slug" >> "$GITHUB_OUTPUT"
+
+      - name: Check whether it was already deployed
+        id: seen
+        uses: actions/cache/restore@v4
+        with:
+          path: deployed-post.txt
+          key: substack-deployed-${{ steps.feed.outputs.slug }}
+          lookup-only: true
+
+      - name: Trigger a Vercel deploy
+        if: steps.seen.outputs.cache-hit != 'true' || inputs.force
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::error::Add the VERCEL_DEPLOY_HOOK repository secret"
+            exit 1
+          fi
+          curl -fsS --max-time 20 -X POST "$HOOK" > /dev/null
+          echo "Deploy triggered for ${{ steps.feed.outputs.slug }}"
+          echo "${{ steps.feed.outputs.slug }}" > deployed-post.txt
+
+      - name: Remember the deployed post
+        if: steps.seen.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: deployed-post.txt
+          key: substack-deployed-${{ steps.feed.outputs.slug }}

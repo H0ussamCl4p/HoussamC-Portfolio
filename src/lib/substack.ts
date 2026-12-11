@@ -124,8 +124,29 @@ export function parseFeed(xml: string): Post[] {
 }
 
 async function fetchPosts(): Promise<Post[]> {
+  try {
+    return await fetchFeed();
+  } catch (error) {
+    // unstable_cache keeps the last good list when a background refresh
+    // throws, and swallows the error; log it so a stuck feed shows up.
+    console.error(
+      "Substack feed refresh failed:",
+      error instanceof Error ? error.message : error,
+    );
+    throw error;
+  }
+}
+
+async function fetchFeed(): Promise<Post[]> {
   const response = await fetch(`${newsletter.url}/feed`, {
-    headers: { accept: "application/rss+xml, application/xml;q=0.9" },
+    // Substack sits behind Cloudflare, which tends to refuse the default
+    // Node/undici client from cloud IPs; a browser-like agent gets through.
+    headers: {
+      accept: "application/rss+xml, application/xml;q=0.9, */*;q=0.8",
+      "user-agent":
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+    },
+    cache: "no-store",
     signal: AbortSignal.timeout(FEED_TIMEOUT_MS),
   });
   if (!response.ok) throw new Error(`feed responded ${response.status}`);
