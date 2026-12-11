@@ -139,13 +139,7 @@ async function fetchPosts(): Promise<Post[]> {
 
 async function fetchFeed(): Promise<Post[]> {
   const response = await fetch(`${newsletter.url}/feed`, {
-    // Substack sits behind Cloudflare, which tends to refuse the default
-    // Node/undici client from cloud IPs; a browser-like agent gets through.
-    headers: {
-      accept: "application/rss+xml, application/xml;q=0.9, */*;q=0.8",
-      "user-agent":
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
-    },
+    headers: { accept: "application/rss+xml, application/xml;q=0.9" },
     cache: "no-store",
     signal: AbortSignal.timeout(FEED_TIMEOUT_MS),
   });
